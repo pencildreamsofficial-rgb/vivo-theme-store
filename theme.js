@@ -24,17 +24,6 @@
       `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`
   };
 
-  const PRESETS = [
-    { k: 'iOS', n: 'iOS 27 Glossy', re: /\bios\b|iphone/i, wp: 'linear-gradient(160deg,#2b2d38,#0c0d12)', tx: '#fff', ic: 'rgba(255,255,255,.16)', ic2: 'rgba(255,255,255,.3)', ir: '26%', cs: '46px', cw: '300', cf: 'Sora,Inter,sans-serif', g: '#6d7cff' },
-    { k: 'ColorOS', n: 'ColorOS 16', re: /coloros/i, wp: 'linear-gradient(150deg,#ffb347,#ff5e8a 60%,#7a5cff)', tx: '#fff', ic: 'rgba(255,255,255,.35)', ic2: 'rgba(20,20,40,.35)', ir: '14%', cs: '50px', cw: '800', cf: 'Sora,Inter,sans-serif', g: '#ff6f91' },
-    { k: 'OriginOS', n: 'OriginOS 7', re: /originos/i, wp: 'linear-gradient(160deg,#ffe7cf,#f6a9a0 70%,#d98aa8)', tx: '#4a2330', ic: 'rgba(255,255,255,.55)', ic2: 'rgba(255,255,255,.85)', ir: '50%', cs: '42px', cw: '600', cf: 'Georgia,serif', g: '#ffa26b' },
-    { k: 'One UI', n: 'One UI 9', re: /one ?ui|samsung/i, wp: 'linear-gradient(160deg,#baf3e2,#3fb6a8 65%,#1c6f78)', tx: '#06322f', ic: 'rgba(255,255,255,.5)', ic2: 'rgba(255,255,255,.8)', ir: '32%', cs: '46px', cw: '500', cf: 'Inter,sans-serif', g: '#3fd0b6' },
-    { k: 'Nothing', n: 'Nothing OS', re: /nothing/i, wp: '#0b0b0c', tx: '#fff', ic: 'rgba(255,255,255,.12)', ic2: '#e6322d', ir: '50%', cs: '44px', cw: '400', cf: 'ui-monospace,Menlo,monospace', g: '#e6322d' }
-  ];
-  window.VI.presets = PRESETS;
-  window.VI.defaultPreset = { k: 'Other', n: 'Custom theme', wp: 'linear-gradient(170deg,#cfd8ee,#93a8dc 60%,#6f84c4)', tx: '#fff', ic: 'rgba(255,255,255,.28)', ic2: 'rgba(255,255,255,.4)', ir: '30%', cs: '46px', cw: '300', cf: 'Sora,Inter,sans-serif', g: '#8196ff' };
-  window.VI.presetIndex = (title) => PRESETS.findIndex((p) => p.re.test(String(title || '')));
-
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
   const btn = document.getElementById('themeToggle');
