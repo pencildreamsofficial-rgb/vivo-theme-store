@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site check</title>
+<style>body{font:15px/1.5 sans-serif;margin:0;padding:16px;background:#f3f4f7;color:#111}h1{font-size:20px;margin:0 0 12px}
+.r{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;word-break:break-word}.ok{color:#0a7d3b;font-weight:700}.bad{color:#b00020;font-weight:700}.m{color:#666;font-size:13px}</style></head>
+<body>
+<h1>Site check</h1>
+<div class="r" id="info">Running...</div>
+<div id="out"></div>
+<div class="r m">Send me a screenshot of this whole page.</div>
+<script>
+(function(){
+  var out=document.getElementById('out'),info=document.getElementById('info');
+  function row(h){var d=document.createElement('div');d.className='r';d.innerHTML=h;out.appendChild(d);return d}
+  var c=navigator.connection||{};
+  var m=/Chrome\/([\d.]+)/.exec(navigator.userAgent);
+  var ls='no';try{localStorage.setItem('t','1');localStorage.removeItem('t');ls='yes'}catch(e){}
+  info.innerHTML='Browser: '+(m?'Chrome '+m[1]:navigator.userAgent)+'<br>Network: '+(c.effectiveType||'?')+', saveData: <b>'+(c.saveData?'ON':'off')+'</b><br>localStorage: '+ls+'<br>backdrop-filter: '+(window.CSS&&CSS.supports&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)'))?'yes':'NO')+'<br>Page opened at: '+new Date().toLocaleTimeString();
+  var files=[['index.html',53313],['download.html',47727],['videos.json',0]];
+  files.forEach(function(f){
+    var el=row(f[0]+': testing...'),t0=Date.now();
+    fetch(f[0]+'?c='+t0,{cache:'no-store'}).then(function(r){
+      return r.arrayBuffer().then(function(b){
+        var n=b.byteLength,ms=Date.now()-t0,good=f[1]?(n===f[1]):(n>1000);
+        el.innerHTML='<b>'+f[0]+'</b>: HTTP '+r.status+', received <span class="'+(good?'ok':'bad')+'">'+n+' bytes</span>'+(f[1]?' (should be '+f[1]+')':'')+' in '+ms+' ms'+(good?' - OK':' - PROBLEM');
+      });
+    }).catch(function(e){el.innerHTML='<b>'+f[0]+'</b>: <span class="bad">FAILED</span> '+e});
+  });
+})();
+</script></body></html>
