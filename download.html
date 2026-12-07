@@ -218,4 +218,487 @@ section.s>h2{font-size:20px;margin:0 4px 16px}
 .vz-pw{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;justify-content:center;gap:9px;padding:20px;text-align:center;background:rgba(14,15,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
 .vz-pw .lk{font-size:36px}.vz-pw b{font-size:17px}.vz-pw small{color:rgba(255,255,255,.72);font-size:12px}
 .vz-pw input{padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;text-align:center;font-size:16px;outline:none;width:100%}
-.vz-pw.err input{border-color:#ff6b70}.vz-pw .m{color:#ff8a8e;min-h
+.vz-pw.err input{border-color:#ff6b70}.vz-pw .m{color:#ff8a8e;min-height:16px}
+.vz-pw.shake{animation:sk .4s}
+.vz-pw .btn{background:#fff;color:#111;border:0;justify-content:center}
+.vz-link{background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer;padding:8px}
+.vz-fin li{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:8px;border-radius:16px;background:var(--hl);font-size:14px;opacity:.4;transition:all .4s}
+.vz-fin li.on{opacity:1;transform:translateX(4px)}
+.vz-fin li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--gl);flex:none}
+.vz-fin li.on span{background:var(--ok);color:#fff}
+.vz-fin ul{padding:0;margin:10px 0}
+.vz-cmp .a span,.vz-cmp .b span{position:absolute;top:12px;font-size:12px;opacity:.85}
+.vz-cmp .a span{left:14px}.vz-cmp .b span{right:14px}
+.vz-cmp .ap{margin-top:10px}
+
+.vz-bag,.vz-ph{user-select:none;-webkit-user-select:none}
+
+.vz-card{margin-top:22px;padding-top:18px;border-top:1px solid var(--hl)}
+.vz-card h3{font-size:17px}.vz-card .muted{margin:4px 0 0}
+.vz-cardimg{display:block;width:100%;max-width:300px;margin:12px auto;border-radius:22px;box-shadow:0 16px 40px var(--sh);background:var(--hl);aspect-ratio:4/5}
+.vz-cardbtns{display:flex;gap:10px}.vz-cardbtns .btn{flex:1}
+
+.vz-card input{color:#d9a516;font-weight:600}
+</style>
+</head>
+<body>
+<div class="bgw"></div>
+<main class="passport page">
+  <div class="topline">
+    <a href="index.html">← Back to store</a>
+    <button id="themeToggle" class="ib glass g" type="button" aria-label="Switch theme"></button>
+  </div>
+
+  <section class="panel glass" id="s0">
+    <div class="eyebrow">VIVO THEME STORE</div>
+    <h1 id="ttl" style="font-size:22px"></h1>
+    <p class="info">Quick check before you unzip. Only download files from sources you trust.</p>
+    <label class="field">Device series
+      <select id="deviceSeries" required>
+        <option value="">Select your series</option>
+        <option>Vivo X Series</option><option>Vivo V Series</option><option>Vivo T Series</option>
+        <option>Vivo Y Series</option><option>Vivo S Series</option><option>Vivo Z Series</option>
+        <option>Vivo YUVA Series</option><option>iQOO Series</option><option>Other</option>
+      </select>
+    </label>
+    <label class="field">Device name
+      <input id="deviceName" type="text" placeholder="e.g. Vivo X200 Pro" maxlength="80" autocomplete="off" required>
+    </label>
+    <label class="check"><input id="compat" type="checkbox"> I checked the compatibility details in the theme video.</label>
+    <label class="check"><input id="backup" type="checkbox"> I understand and have considered a backup.</label>
+    <a class="vz-link" href="https://www.youtube.com/@vivothemestore" target="_blank" rel="noopener noreferrer">Need installation steps? Open the YouTube channel ↗</a>
+    <div class="status" id="status0" role="status" aria-live="polite"></div>
+    <div class="actions"><button class="btn primary g" id="start" type="button" style="width:100%">Start unzipping</button></div>
+  </section>
+
+  <section class="vz-zone" id="s1" hidden>
+    <div class="vz-zt" id="zt">Unzip the theme</div>
+    <div class="vz-zh" id="zh">Drag the zipper down</div>
+    <div class="vz-bag glass" id="bag">
+      <div class="vz-ph" id="zphone"><div class="vz-scr" id="zscr"><b>9:41</b><div class="ap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="vz-cover" id="cover"></div>
+      <div class="vz-trk" id="trk"></div>
+      <div class="vz-pull" id="pull" role="slider" aria-label="Zipper" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">↓</div>
+      <div class="vz-pw" id="pw">
+        <div class="lk" aria-hidden="true">🔒</div><b>Password needed</b>
+        <small>Enter this video’s password to keep unzipping</small>
+        <input id="pwi" type="password" placeholder="Enter Video PW" autocomplete="current-password" autocapitalize="off">
+        <small class="m" id="pwm" role="status" aria-live="polite"></small>
+        <button class="btn g" id="pwb" type="button">Unlock</button>
+      </div>
+    </div>
+    <button class="vz-link" id="tapZip" type="button">Trouble dragging? Tap here to unzip</button>
+    <button class="vz-link" id="tapSend" type="button" hidden>Can’t flick? Tap here to download</button>
+    <div class="status" id="status1" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel glass vz-fin" id="s2" hidden>
+    <h2>Download ready</h2>
+    <ul id="finList"></ul>
+    <div class="status" id="status2" role="status" aria-live="polite"></div>
+    <div class="actions" style="flex-direction:column">
+      <a class="btn primary g" id="dlBtn" href="#" rel="noopener">Open download ↗</a>
+      <a class="btn g" id="watchBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Watch how to apply ↗</a>
+    </div>
+    <div class="vz-card">
+      <h3>Show off your new look</h3>
+      <p class="muted">Optional. The card is made on your phone and nothing is uploaded.</p>
+      <label class="field">Your name or @handle
+        <input id="cardName" type="text" maxlength="22" placeholder="@yourname" autocomplete="off">
+      </label>
+      <img id="cardImg" class="vz-cardimg" alt="Your setup card">
+      <div class="vz-cardbtns">
+        <button class="btn primary g" id="cardShare" type="button">Share card</button>
+        <button class="btn g" id="cardSave" type="button">Save image</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>(() => {
+  const KEY = 'vivo-theme-store-theme';
+  const P = {
+    join: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    recent: '<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
+    premium: '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18"/>',
+    live: '<circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6 6 0 000 9M16.5 7.5a6 6 0 010 9"/>',
+    docs: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    chat: '<path d="M5 6h14a2 2 0 012 2v7a2 2 0 01-2 2h-7l-4 3v-3H5a2 2 0 01-2-2V8a2 2 0 012-2z"/>',
+    dots: '<circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+    moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/>',
+    battery: '<rect x="3" y="8" width="16" height="8" rx="2.5"/><path d="M21 11v2"/>',
+    wifi: '<path d="M3 9a13 13 0 0118 0M6 12.5a8.5 8.5 0 0112 0M9 16a4 4 0 016 0"/><circle cx="12" cy="19" r=".8"/>',
+    bell: '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/>',
+    palette: '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/>',
+    image: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/>'
+  };
+
+  window.VI = {
+    ic: (name, size = 20) =>
+      `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`
+  };
+
+  const PRESETS = [
+    { k: 'iOS', n: 'iOS 27 Glossy', re: /\bios\b|iphone/i, wp: 'linear-gradient(160deg,#2b2d38,#0c0d12)', tx: '#fff', ic: 'rgba(255,255,255,.16)', ic2: 'rgba(255,255,255,.3)', ir: '26%', cs: '46px', cw: '300', cf: 'Sora,Inter,sans-serif', g: '#6d7cff' },
+    { k: 'ColorOS', n: 'ColorOS 16', re: /coloros/i, wp: 'linear-gradient(150deg,#ffb347,#ff5e8a 60%,#7a5cff)', tx: '#fff', ic: 'rgba(255,255,255,.35)', ic2: 'rgba(20,20,40,.35)', ir: '14%', cs: '50px', cw: '800', cf: 'Sora,Inter,sans-serif', g: '#ff6f91' },
+    { k: 'OriginOS', n: 'OriginOS 7', re: /originos/i, wp: 'linear-gradient(160deg,#ffe7cf,#f6a9a0 70%,#d98aa8)', tx: '#4a2330', ic: 'rgba(255,255,255,.55)', ic2: 'rgba(255,255,255,.85)', ir: '50%', cs: '42px', cw: '600', cf: 'Georgia,serif', g: '#ffa26b' },
+    { k: 'One UI', n: 'One UI 9', re: /one ?ui|samsung/i, wp: 'linear-gradient(160deg,#baf3e2,#3fb6a8 65%,#1c6f78)', tx: '#06322f', ic: 'rgba(255,255,255,.5)', ic2: 'rgba(255,255,255,.8)', ir: '32%', cs: '46px', cw: '500', cf: 'Inter,sans-serif', g: '#3fd0b6' },
+    { k: 'Nothing', n: 'Nothing OS', re: /nothing/i, wp: '#0b0b0c', tx: '#fff', ic: 'rgba(255,255,255,.12)', ic2: '#e6322d', ir: '50%', cs: '44px', cw: '400', cf: 'ui-monospace,Menlo,monospace', g: '#e6322d' }
+  ];
+  window.VI.presets = PRESETS;
+  window.VI.defaultPreset = { k: 'Other', n: 'Custom theme', wp: 'linear-gradient(170deg,#cfd8ee,#93a8dc 60%,#6f84c4)', tx: '#fff', ic: 'rgba(255,255,255,.28)', ic2: 'rgba(255,255,255,.4)', ir: '30%', cs: '46px', cw: '300', cf: 'Sora,Inter,sans-serif', g: '#8196ff' };
+  window.VI.presetIndex = (title) => PRESETS.findIndex((p) => p.re.test(String(title || '')));
+
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const btn = document.getElementById('themeToggle');
+
+  function apply(theme) {
+    const dark = theme === 'dark';
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (meta) meta.setAttribute('content', dark ? '#0a0b10' : '#f3f4f7');
+    if (btn) {
+      btn.innerHTML = window.VI.ic(dark ? 'sun' : 'moon');
+      const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (_) {}
+  const system = window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  apply(saved || system);
+
+  btn?.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (_) {}
+    apply(next);
+  });
+})();
+</script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const title = params.get('title') || 'Vivo / iQOO Theme';
+  const videoId = params.get('id') || '';
+  const raw = params.get('url') || '';
+  // Only allow the expected Google Drive download domains.
+  const url = /^https:\/\/(drive\.google\.com|docs\.google\.com)\//i.test(raw) ? raw : '';
+
+  const $ = (id) => document.getElementById(id);
+  const say = (id, msg, error) => { const e = $(id); e.textContent = msg; e.classList.toggle('error', !!error); };
+  const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  $('ttl').textContent = title;
+
+  /* theme look for the phone inside the bag */
+  const pi = window.VI.presetIndex(title);
+  const P = pi >= 0 ? window.VI.presets[pi] : window.VI.defaultPreset;
+  const zs = $('zscr').style;
+  zs.setProperty('--wp', P.wp); zs.setProperty('--tx', P.tx); zs.setProperty('--ic', P.ic); zs.setProperty('--ic2', P.ic2);
+  zs.setProperty('--ir', P.ir); zs.setProperty('--cw', P.cw); zs.setProperty('--cf', P.cf);
+  $('zscr').style.background = P.wp; $('zscr').style.color = P.tx;
+  $('bag').style.setProperty('--wp', P.wp);
+  $('zphone').style.setProperty('--g', P.g);
+  const clock = $('zscr').querySelector('b');
+  { const d = new Date(); clock.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
+
+  /* video data + password check (same hash rule as the admin page) */
+  let videoData = null, siteSettings = {};
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function loadVideoData() {
+    try {
+      const res = await fetch('./videos.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Could not load videos.json');
+      const data = await res.json();
+      siteSettings = data.settings || {};
+      videoData = (data.videos || []).find((v) => String(v.id || '') === videoId) || null;
+    } catch (e) { console.error('Password data error:', e); videoData = null; }
+  }
+  loadVideoData();
+  async function passwordMatches(entered) {
+    if (videoData.videoPWHash) return (await sha256(videoId + ':' + entered)) === String(videoData.videoPWHash);
+    return entered === String(videoData.videoPW || '');
+  }
+  const hasPassword = () => !!(videoData.videoPWHash || videoData.videoPW);
+
+  let series = '', device = '';
+
+  /* step 0: quick checks */
+  $('start').addEventListener('click', () => {
+    series = $('deviceSeries').value; device = $('deviceName').value.trim();
+    if (!series) return say('status0', 'Please select your device series.', true);
+    if (!device) { $('deviceName').focus(); return say('status0', 'Please enter your device name.', true); }
+    if (!$('compat').checked) return say('status0', 'Please confirm you checked compatibility to continue.', true);
+    if (!$('backup').checked) return say('status0', 'Please acknowledge the backup reminder to continue.', true);
+    say('status0', '');
+    $('s0').hidden = true; $('s1').hidden = false;
+    openZip();
+    scrollTo({ top: 0 });
+  });
+
+  /* zipper */
+  const ZH = 300, LOCK = 110;
+  let zy = 0, zok = 0, zdone = 0, pd = 0, lastTick = 0, fd = 0, fy = 0;
+  const pull = $('pull'), cover = $('cover'), trk = $('trk'), zp = $('zphone'), pw = $('pw');
+
+  function setZ(y) {
+    zy = y;
+    const a = Math.min(110, y * .45);
+    cover.style.clipPath = `polygon(0 0,calc(50% - ${a}px) 0,50% ${y}px,calc(50% + ${a}px) 0,100% 0,100% 100%,0 100%)`;
+    pull.style.top = y + 'px';
+    trk.style.top = (y + 44) + 'px';
+    pull.setAttribute('aria-valuenow', Math.round(y / ZH * 100));
+  }
+  function nudge() { pull.classList.remove('nudge'); void pull.offsetWidth; if (!reduce) pull.classList.add('nudge'); }
+  function openZip() { setZ(0); nudge(); }
+
+  function showPw() {
+    pw.style.display = 'flex'; pw.className = 'vz-pw';
+    $('pwi').value = ''; $('pwm').textContent = '';
+    $('zh').textContent = 'Zip is locked';
+    vib([30, 40, 30]);
+    setTimeout(() => $('pwi').focus(), 200);
+  }
+  function moveTo(y) {
+    y = Math.max(0, Math.min(ZH, y));
+    if (!zok && y >= LOCK) { setZ(LOCK); pd = 0; showPw(); return; }
+    setZ(y);
+    const tk = Math.floor(y / 18);
+    if (tk !== lastTick) { lastTick = tk; vib(4); }
+    $('zh').textContent = Math.round(y / ZH * 100) + '% open';
+    if (y >= ZH - 4) unzipped();
+  }
+  pull.addEventListener('pointerdown', (e) => { if (zdone) return; pd = 1; pull.classList.remove('nudge'); pull.setPointerCapture(e.pointerId); });
+  pull.addEventListener('pointermove', (e) => {
+    if (!pd) return;
+    const r = $('bag').getBoundingClientRect();
+    moveTo(e.clientY - r.top - 28);
+  });
+  pull.addEventListener('pointerup', () => { pd = 0; });
+  pull.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); moveTo(zy + 30); } });
+  $('tapZip').addEventListener('click', () => { if (!zdone && pw.style.display !== 'flex') moveTo(zy + 45); });
+
+  async function tryPw() {
+    const entered = $('pwi').value;
+    const fail = (m) => {
+      pw.className = 'vz-pw err'; void pw.offsetWidth; pw.className = 'vz-pw err shake';
+      $('pwm').textContent = m; vib([60, 40, 60]);
+    };
+    if (!videoId) return fail('This download link is missing its video ID. Go back to the store and try again.');
+    $('pwb').disabled = true; $('pwb').textContent = 'Checking…';
+    if (!videoData) await loadVideoData();
+    $('pwb').disabled = false; $('pwb').textContent = 'Unlock';
+    if (!videoData) return fail('Could not find this video in videos.json. Go back to the store and try again.');
+    if (!hasPassword()) return fail('No password has been set for this video yet. Please contact the site owner.');
+    let ok = false;
+    try { ok = await passwordMatches(entered); }
+    catch (e) { return fail('Password check needs a secure (https) page.'); }
+    if (!ok) return fail('Incorrect password. Please try again.');
+    zok = 1; pw.style.display = 'none';
+    $('zh').textContent = 'Unlocked. Keep unzipping';
+    vib([10, 30, 10, 30, 40]);
+    nudge();
+  }
+  $('pwb').addEventListener('click', tryPw);
+  $('pwi').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryPw(); });
+
+  function confetti() {
+    if (reduce) return;
+    const cs = ['#fff', P.g, '#ffd166', '#ff6f91', '#6be3c8'];
+    for (let k = 0; k < 44; k++) {
+      const c = document.createElement('span'), a = Math.random() * 6.28, d = 90 + Math.random() * 150;
+      c.className = 'vz-cf';
+      c.style.left = innerWidth / 2 + 'px'; c.style.top = innerHeight * .5 + 'px'; c.style.background = cs[k % cs.length];
+      c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      document.body.append(c);
+      setTimeout(() => c.remove(), 1000);
+    }
+  }
+  function unzipped() {
+    zdone = 1; pd = 0;
+    cover.style.opacity = 0; pull.style.display = 'none'; trk.style.display = 'none';
+    zp.classList.add('pop');
+    confetti(); vib([15, 30, 15, 30, 50]);
+    $('zt').textContent = 'Theme unlocked';
+    $('zh').textContent = 'Flick the phone up to download it';
+    $('tapZip').hidden = true; $('tapSend').hidden = false;
+  }
+
+
+  /* flick up to send */
+  zp.addEventListener('pointerdown', (e) => {
+    if (!zdone || zp.classList.contains('gone')) return;
+    fd = 1; fy = e.clientY; zp.setPointerCapture(e.pointerId); zp.style.transition = 'none';
+  });
+  zp.addEventListener('pointermove', (e) => {
+    if (!fd) return;
+    const dy = Math.min(0, e.clientY - fy);
+    zp.style.transform = `translateY(${dy}px) rotate(${dy / 25}deg)`;
+  });
+  zp.addEventListener('pointerup', (e) => {
+    if (!fd) return; fd = 0;
+    if (e.clientY - fy < -90) send();
+    else { zp.style.transition = 'transform .5s cubic-bezier(.3,.8,.3,1)'; zp.style.transform = ''; }
+  });
+  $('tapSend').addEventListener('click', () => { if (zdone && !zp.classList.contains('gone')) send(); });
+  function send() {
+    zp.classList.add('gone');
+    zp.style.transition = 'transform .5s cubic-bezier(.3,.8,.3,1)';
+    zp.style.transform = 'translateY(-120vh) rotate(-20deg)';
+    vib([10, 30, 40]);
+    setTimeout(showFinal, 550);
+  }
+
+  /* setup card (drawn on a canvas, stays on the phone) */
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+  const shortTitle = title.split('|')[0].replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').trim() || title;
+  function grad(c, wp, x, y, w, h) {
+    const m = /linear-gradient\((\d+)deg,(.+)\)$/.exec(wp);
+    if (!m) return wp;
+    const a = (+m[1]) * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), cx = x + w / 2, cy = y + h / 2, L = Math.abs(w * dx) + Math.abs(h * dy);
+    const g = c.createLinearGradient(cx - dx * L / 2, cy - dy * L / 2, cx + dx * L / 2, cy + dy * L / 2);
+    const parts = m[2].split(/,(?![^(]*\))/).map((p) => p.trim());
+    parts.forEach((p, i) => {
+      const mm = /^(#[0-9a-f]{3,8}|rgba?\([^)]*\))\s*(\d+)?%?$/i.exec(p);
+      g.addColorStop(mm && mm[2] ? +mm[2] / 100 : i / (parts.length - 1), mm ? mm[1] : p);
+    });
+    return g;
+  }
+  function rr(c, x, y, w, h, r) {
+    c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  function wrapText(c, text, maxW, maxLines) {
+    const words = text.split(/\s+/), lines = []; let cur = '';
+    words.forEach((w) => {
+      const t = cur ? cur + ' ' + w : w;
+      if (c.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
+    return lines;
+  }
+  const goldGrad = (c, x1, y1, x2, y2) => {
+    const g = c.createLinearGradient(x1, y1, x2, y2);
+    g.addColorStop(0, '#fff3c4'); g.addColorStop(.45, '#f2c94c'); g.addColorStop(1, '#b8860b');
+    return g;
+  };
+  function star(c, x, y, r) {
+    c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r);
+    c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.closePath(); c.fill();
+  }
+  function drawCard() {
+    const c = cv.getContext('2d'), W = 1080, H = 1350, sans = 'Inter,system-ui,sans-serif', head = 'Sora,Inter,system-ui,sans-serif';
+    const ls = (v) => { if ('letterSpacing' in c) c.letterSpacing = v; };
+    const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b0c14'); bg.addColorStop(1, '#141522');
+    c.clearRect(0, 0, W, H); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    const gl = c.createRadialGradient(540, 480, 40, 540, 480, 680); gl.addColorStop(0, P.g + '88'); gl.addColorStop(1, P.g + '00');
+    c.fillStyle = gl; c.fillRect(0, 0, W, H);
+    [[170, 270, 90], [930, 340, 60], [900, 1000, 110], [130, 910, 70]].forEach((o) => { c.beginPath(); c.arc(o[0], o[1], o[2], 0, 6.283); c.fillStyle = P.g + '22'; c.fill(); });
+    c.fillStyle = 'rgba(255,255,255,.55)';
+    [[120, 160, 8], [960, 130, 6], [1000, 690, 7], [92, 640, 6], [985, 1190, 8], [105, 1215, 6]].forEach((o) => star(c, o[0], o[1], o[2]));
+    rr(c, 28, 28, W - 56, H - 56, 56); c.lineWidth = 3; c.strokeStyle = goldGrad(c, 0, 0, W, H); c.globalAlpha = .7; c.stroke(); c.globalAlpha = 1;
+    c.textAlign = 'center'; c.fillStyle = goldGrad(c, 400, 0, 680, 0); c.font = '600 28px ' + sans; ls('10px'); c.fillText('MY NEW SETUP', 540, 96); ls('0px');
+    const px = 340, py = 140, pw = 400, ph = 770;
+    c.save(); c.shadowColor = 'rgba(0,0,0,.65)'; c.shadowBlur = 70; c.shadowOffsetY = 34;
+    rr(c, px, py, pw, ph, 74); c.fillStyle = 'rgba(255,255,255,.16)'; c.fill(); c.restore();
+    rr(c, px, py, pw, ph, 74); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 3; c.stroke();
+    const sx = px + 13, sy = py + 13, sw = pw - 26, sh = ph - 26;
+    c.save(); rr(c, sx, sy, sw, sh, 62); c.clip(); c.fillStyle = grad(c, P.wp, sx, sy, sw, sh); c.fillRect(sx, sy, sw, sh);
+    const d = new Date();
+    c.fillStyle = P.tx; c.globalAlpha = .8; c.font = '500 25px ' + sans; c.fillText(d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }), 540, sy + 116);
+    c.globalAlpha = 1; c.font = P.cw + ' 104px ' + P.cf; c.fillText(d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'), 540, sy + 212);
+    const is = 70, gap = 22, gx = sx + (sw - (4 * is + 3 * gap)) / 2, gy = sy + sh - (3 * is + 2 * gap) - 40, rad = parseFloat(P.ir) / 100 * is;
+    for (let k = 0; k < 12; k++) {
+      rr(c, gx + (k % 4) * (is + gap), gy + Math.floor(k / 4) * (is + gap), is, is, rad);
+      c.fillStyle = k % 3 === 2 ? P.ic2 : P.ic; c.fill();
+    }
+    const hg = c.createLinearGradient(sx, sy, sx + sw, sy + sh * .6); hg.addColorStop(0, 'rgba(255,255,255,.18)'); hg.addColorStop(.5, 'rgba(255,255,255,0)');
+    c.fillStyle = hg; c.fillRect(sx, sy, sw, sh);
+    c.restore();
+    c.fillStyle = '#fff'; c.font = '700 54px ' + head;
+    const lines = wrapText(c, shortTitle, 900, 2);
+    lines.forEach((t, k) => c.fillText(t, 540, 984 + k * 64));
+    const dy = 984 + (lines.length - 1) * 64 + 62;
+    c.globalAlpha = .72; c.font = '500 34px ' + sans;
+    c.fillText([device, series].filter(Boolean).join(' · ') || 'Vivo / iQOO', 540, dy); c.globalAlpha = 1;
+    const nm = ($('cardName').value || '').trim();
+    if (nm) {
+      const y1 = dy + 66;
+      c.strokeStyle = goldGrad(c, 230, 0, 850, 0); c.lineWidth = 2; c.globalAlpha = .7;
+      c.beginPath(); c.moveTo(250, y1 - 8); c.lineTo(430, y1 - 8); c.moveTo(650, y1 - 8); c.lineTo(830, y1 - 8); c.stroke(); c.globalAlpha = 1;
+      c.fillStyle = goldGrad(c, 440, 0, 640, 0); c.font = '600 24px ' + sans; ls('8px'); c.fillText('SETUP BY', 540, y1); ls('0px');
+      let fs = 78;
+      c.font = '700 ' + fs + 'px ' + head;
+      while (c.measureText(nm).width > 860 && fs > 40) { fs -= 4; c.font = '700 ' + fs + 'px ' + head; }
+      const tw = c.measureText(nm).width;
+      c.save(); c.shadowColor = 'rgba(255,200,60,.5)'; c.shadowBlur = 30;
+      c.fillStyle = goldGrad(c, 540 - tw / 2, 0, 540 + tw / 2, 0); c.fillText(nm, 540, y1 + 80); c.restore();
+    }
+    const yt = (siteSettings.youtube || 'https://www.youtube.com/@vivothemestore').replace(/^https?:\/\/(www\.)?/, '').split('?')[0];
+    c.globalAlpha = .55; c.fillStyle = '#fff'; c.font = '500 26px ' + sans; c.fillText('Vivo Theme Store · ' + yt, 540, 1294); c.globalAlpha = 1;
+    $('cardImg').src = cv.toDataURL('image/png');
+  }
+  let cardT;
+  $('cardName').addEventListener('input', () => { clearTimeout(cardT); cardT = setTimeout(drawCard, 200); });
+  const cardBlob = () => new Promise((res) => cv.toBlob(res, 'image/png'));
+  function saveCard(blob) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-vivo-setup.png';
+    document.body.append(a); a.click(); a.remove();
+    say('status2', 'Card saved. If nothing happened, long-press the card and save the image.');
+  }
+  $('cardShare').addEventListener('click', async () => {
+    const blob = await cardBlob(); if (!blob) return;
+    const file = new File([blob], 'my-vivo-setup.png', { type: 'image/png' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'My new setup', text: 'My new Vivo setup: ' + shortTitle });
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    saveCard(blob);
+  });
+  $('cardSave').addEventListener('click', async () => { const b = await cardBlob(); if (b) saveCard(b); });
+
+  /* final screen */
+  function showFinal() {
+    $('s1').hidden = true; $('s2').hidden = false;
+    const L = ['Password verified', 'Device: ' + (device || 'not given') + (series ? ' (' + series + ')' : ''), url ? 'Download link is ready' : 'No valid download link found'];
+    const ul = $('finList'); ul.innerHTML = '';
+    L.forEach((t, k) => {
+      const li = document.createElement('li');
+      const sp = document.createElement('span'); sp.textContent = '·';
+      li.append(sp, document.createTextNode(t));
+      ul.append(li);
+      setTimeout(() => { li.className = 'on'; sp.textContent = (k === 2 && !url) ? '!' : '\u2713'; vib(12); if (k === 2) confetti(); }, 400 + k * 700);
+    });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(drawCard);
+    const dl = $('dlBtn');
+    if (url) dl.href = url;
+    else { dl.hidden = true; say('status2', 'Password accepted, but no valid download link was supplied.', true); }
+    const yt = videoData && videoData.url;
+    if (yt && /^https:\/\//i.test(yt)) { $('watchBtn').href = yt; $('watchBtn').hidden = false; }
+    scrollTo({ top: 0 });
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('.g');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--x', e.clientX - r.left + 'px');
+    el.style.setProperty('--y', e.clientY - r.top + 'px');
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  });
+})();
+</script>
+<script>window.__end=1</script>
+</body>
+</html>
