@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="bgw"></div>
@@ -38,10 +38,18 @@
     </div>
     <h1>Vivo Theme Store</h1>
     <p>Custom themes for Vivo and iQOO.</p>
+    <div class="vz-now glass" id="vzNow"></div>
+    <div class="vz-dots" id="vzDots"></div>
+    <div class="vz-hint">Swipe the phone, or tap its clock</div>
     <div class="cue">Scroll down ↓</div>
   </div>
 
+  <section class="s" id="sec-day"><h2>Theme of the day</h2><div id="vzDay"></div></section>
+  <section class="s" id="sec-cmp"><h2>Before and after</h2>
+    <div class="vz-cmp glass" id="vzCmp"><div class="a"><span>Stock UI</span><div class="ap"></div></div><div class="b" id="vzCmpB"><span id="vzCmpName">With theme</span><div class="ap"></div></div><i class="h"></i></div>
+  </section>
   <section class="s" id="sec-members"><h2>Premium Members</h2><div class="mem" id="memberList"></div></section>
+  <section class="s" id="sec-filters"><div class="vz-filters" id="vzFilters" role="group" aria-label="Filter themes"></div><div class="none glass" id="vzEmpty" hidden></div></section>
   <section class="s" id="sec-latest"><h2>Recent Videos</h2><div class="grid" id="latestGrid"></div></section>
   <section class="s" id="sec-premium"><h2>Premium Videos</h2><div class="grid" id="premiumGrid"></div></section>
   <section class="s" id="sec-live"><h2>Live Streams</h2><div class="grid" id="liveGrid"></div></section>
@@ -60,7 +68,18 @@
 
 <nav class="dock glass" id="dock" aria-label="Sections"></nav>
 
-<script src="theme.js"></script>
-<script src="app.js"></script>
+<script src="theme.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script>
+setTimeout(function(){
+  var d=document.getElementById('dock');
+  if(d&&!d.children.length){
+    var b=document.createElement('div');
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:14px 16px;border-radius:18px;background:#10131a;color:#fff;font:13px/1.5 sans-serif';
+    b.textContent='Page script did not start. Check that app.js and theme.js are uploaded in the repo root (same folder as index.html), then hard refresh.';
+    document.body.appendChild(b);
+  }
+},2500);
+</script>
 </body>
 </html>
